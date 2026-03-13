@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering & Cloud Kitchen | Madras Central Cafe</title>
+    <link rel="icon" type="image/png" href="madrascafe.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-banana-green {
+            background-color: #2D5A27;
+        }
+        .text-banana-green {
+            color: #2D5A27;
+        }
+        .bg-spice-gold {
+            background-color: #D4AF37;
+        }
+        .catering-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <div class="noise"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="madrascafe.png" alt="Logo" class="loader-logo">
+            <div class="loader-bar"></div>
+            <span class="text-xs uppercase tracking-[0.3em] font-bold text-banana-green">Authentic Madras</span>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <div id="back-to-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Floating Background Decorations -->
+    <div class="floating-leaf leaf-1"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-2"><i class="fas fa-seedling"></i></div>
+    <div class="floating-leaf leaf-3"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-4"><i class="fas fa-pepper-hot"></i></div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 glass-nav">
+        <!-- Offers Ticker -->
+        <div class="bg-banana-green text-white py-1.5 overflow-hidden whitespace-nowrap text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
+            <div class="inline-block animate-marquee">
+                Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily • Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <img src="madrascafe.png" alt="Madras Central Cafe Logo" class="logo-img h-16 w-auto md:h-20 transition-all duration-500 group-hover:rotate-[360deg]">
+                    <div class="absolute inset-0 bg-spice-gold opacity-0 group-hover:opacity-20 rounded-full transition-opacity duration-500 scale-150 blur-xl"></div>
+                </div>
+                <span class="logo-text text-2xl md:text-3xl font-black text-banana-green tracking-tighter uppercase flex flex-col leading-none">
+                    <span>Madras Central</span>
+                    <span class="text-spice-gold text-base md:text-lg font-medium tracking-widest">Cafe</span>
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-4">
+                <a href="index.html#home" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Home</a>
+                <a href="index.html#about" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">About</a>
+                <a href="menu.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Menu</a>
+                <a href="catering.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Catering</a>
+                <a href="index.html#gallery" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Gallery</a>
+                <a href="index.html#contact" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl px-8 py-16 space-y-8 border-t border-gray-100 animate-fade-in-down">
+            <a href="index.html#home" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Home</a>
+            <a href="index.html#about" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">About Us</a>
+            <a href="menu.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Menu</a>
+            <a href="catering.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Catering</a>
+            <a href="index.html#gallery" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Gallery</a>
+            <a href="index.html#contact" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="catering-hero h-[500px] flex items-center justify-center text-center text-white px-4 relative">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl mb-4 font-black drop-shadow-lg">Catering & Cloud Kitchen</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto drop-shadow-md">Bringing the soul of Madras to your events and doorstep.</p>
+        </div>
+    </section>
+
+    <!-- Catering Services -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Premium Catering</span>
+                    <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-8 leading-tight">Elevate Your Events with Authentic Flavours</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        From intimate gatherings to grand weddings, our catering service brings the traditional Madras experience to any venue. We specialize in authentic South Indian cuisine served with elegance and professionalism.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-banana-green"></i>
+                            <span class="text-gray-700 font-medium">Wedding Catering</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-banana-green"></i>
+                            <span class="text-gray-700 font-medium">Corporate Events</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-banana-green"></i>
+                            <span class="text-gray-700 font-medium">Birthday Parties</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-banana-green"></i>
+                            <span class="text-gray-700 font-medium">Traditional Bhojanam</span>
+                        </div>
+                    </div>
+                    <a href="#contact-catering" class="inline-block bg-spice-gold text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-banana-green transition-all duration-300 shadow-lg btn-shimmer">Enquire Now</a>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl float-img">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/4d12edb0-7589-4f30-9bae-a7e6226536a8_085d5227-0dab-493e-847f-1c1fa004bd37.JPG" alt="Catering Service" class="w-full h-[500px] object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cloud Kitchen Section -->
+    <section class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row-reverse items-center gap-16">
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Cloud Kitchen</span>
+                    <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-8 leading-tight">Restaurant Quality Food, <br> Delivered to Your Home</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Our cloud kitchen is dedicated to providing fresh, hygienic, and authentic South Indian meals for those who want the Madras Central Cafe taste in the comfort of their homes.
+                    </p>
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-banana-green/10 rounded-xl flex items-center justify-center text-banana-green shrink-0">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Fast Delivery</h4>
+                                <p class="text-gray-600">Quick and efficient delivery across the city.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-spice-gold/10 rounded-xl flex items-center justify-center text-spice-gold shrink-0">
+                                <i class="fas fa-shield-virus"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Hygiene First</h4>
+                                <p class="text-gray-600">Strict quality controls and zero-contact packaging.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="menu.html" class="inline-block bg-banana-green text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-spice-gold transition-all duration-300 shadow-lg btn-shimmer">Order Online</a>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl float-img">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/64f577a2-b200-4d33-ae1c-5eff1bb33fca_6187b0a7-7fbb-43ce-b753-a1b016330f07.JPG" alt="Delivery Service" class="w-full h-[500px] object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Catering Form -->
+    <section id="contact-catering" class="py-24 bg-white relative">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-4">Request a Catering Quote</h2>
+                <p class="text-gray-600 text-lg">Tell us about your event and we'll create a customized menu for you.</p>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-50 p-8 md:p-12 rounded-[3rem] shadow-xl border border-gray-100">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="col-span-1">
+                        <input type="text" placeholder="Your Name" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm">
+                    </div>
+                    <div class="col-span-1">
+                        <input type="email" placeholder="Email Address" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm">
+                    </div>
+                    <div class="col-span-1">
+                        <input type="tel" placeholder="Phone Number" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm">
+                    </div>
+                    <div class="col-span-1">
+                        <select aria-label="Event Type" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm">
+                            <option value="">Event Type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-span-1 md:col-span-2">
+                        <input type="number" placeholder="Estimated Guests" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm">
+                    </div>
+                    <div class="col-span-1 md:col-span-2">
+                        <textarea placeholder="Additional Details" rows="4" class="w-full px-6 py-4 rounded-2xl bg-white border-transparent focus:border-banana-green outline-none font-medium text-gray-700 shadow-sm resize-none"></textarea>
+                    </div>
+                    <div class="col-span-1 md:col-span-2">
+                        <button class="w-full bg-banana-green text-white py-4 rounded-2xl font-bold hover:bg-spice-gold transition-all duration-300 shadow-xl">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-24 pb-12 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-banana-green via-spice-gold to-banana-green"></div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-3 mb-8">
+                        <img src="madrascafe.png" alt="Logo" class="h-20 w-auto">
+                    </a>
+                    <p class="text-gray-400 leading-relaxed mb-8">Bringing the authentic flavors of South India to your table since 1995. Tradition in every bite, elegance in every service.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Quick Navigation</h4>
+                    <ul class="space-y-4">
+                        <li><a href="index.html#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="menu.html" class="text-gray-400 hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="catering.html" class="text-gray-400 hover:text-white transition-colors">Catering</a></li>
+                        <li><a href="index.html#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Contact Info</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt text-spice-gold mr-2"></i> 123, Temple Road, Madras</li>
+                        <li><i class="fas fa-phone-alt text-spice-gold mr-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope text-spice-gold mr-2"></i> hello@madrascentralcafe.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Newsletter</h4>
+                    <form class="relative">
+                        <input type="email" placeholder="Your Email" class="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:outline-none focus:border-spice-gold transition-colors">
+                        <button aria-label="Subscribe" class="absolute right-2 top-2 bottom-2 px-4 bg-spice-gold text-white rounded-xl hover:bg-white hover:text-banana-green transition-all"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-12 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2026 Madras Central Cafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // Integrate Lenis with ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update)
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000)
+        })
+        gsap.ticker.lagSmoothing(0)
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // GSAP Animations
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#preloader", { duration: 1, opacity: 0, delay: 1, onComplete: () => document.getElementById('preloader').style.display = 'none' });
+
+            // ScrollTrigger for Section Headers
+            gsap.utils.toArray('section h2').forEach(heading => {
+                gsap.from(heading, {
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            // Refresh ScrollTrigger
+            ScrollTrigger.refresh();
+        });
+
+        // Back to Top Logic
+        const btt = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btt.classList.add('show');
+            } else {
+                btt.classList.remove('show');
+            }
+        });
+        btt.addEventListener('click', () => {
+            lenis.scrollTo('body');
+        });
+
+        // Magnetic Buttons
+        const magneticBtns = document.querySelectorAll('.btn-shimmer');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const position = btn.getBoundingClientRect();
+                const x = e.pageX - position.left - position.width / 2;
+                const y = e.pageY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseout', function() {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(follower, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.3 });
+        });
+
+        // Sticky Header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

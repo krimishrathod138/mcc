@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Madras Central Cafe</title>
+    <link rel="icon" type="image/png" href="madrascafe.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-banana-green {
+            background-color: #2D5A27;
+        }
+        .text-banana-green {
+            color: #2D5A27;
+        }
+        .bg-spice-gold {
+            background-color: #D4AF37;
+        }
+        .menu-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .category-tab.active {
+            background-color: #2D5A27;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <div class="noise"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="madrascafe.png" alt="Logo" class="loader-logo">
+            <div class="loader-bar"></div>
+            <span class="text-xs uppercase tracking-[0.3em] font-bold text-banana-green">Authentic Madras</span>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <div id="back-to-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Floating Background Decorations -->
+    <div class="floating-leaf leaf-1"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-2"><i class="fas fa-seedling"></i></div>
+    <div class="floating-leaf leaf-3"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-4"><i class="fas fa-pepper-hot"></i></div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 glass-nav">
+        <!-- Offers Ticker -->
+        <div class="bg-banana-green text-white py-1.5 overflow-hidden whitespace-nowrap text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
+            <div class="inline-block animate-marquee">
+                Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily • Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <img src="madrascafe.png" alt="Madras Central Cafe Logo" class="logo-img h-16 w-auto md:h-20 transition-all duration-500 group-hover:rotate-[360deg]">
+                    <div class="absolute inset-0 bg-spice-gold opacity-0 group-hover:opacity-20 rounded-full transition-opacity duration-500 scale-150 blur-xl"></div>
+                </div>
+                <span class="logo-text text-2xl md:text-3xl font-black text-banana-green tracking-tighter uppercase flex flex-col leading-none">
+                    <span>Madras Central</span>
+                    <span class="text-spice-gold text-base md:text-lg font-medium tracking-widest">Cafe</span>
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-4">
+                <a href="index.html#home" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Home</a>
+                <a href="index.html#about" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">About</a>
+                <a href="menu.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Menu</a>
+                <a href="catering.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Catering</a>
+                <a href="index.html#gallery" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Gallery</a>
+                <a href="index.html#contact" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl px-8 py-16 space-y-8 border-t border-gray-100 animate-fade-in-down">
+            <a href="index.html#home" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Home</a>
+            <a href="index.html#about" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">About Us</a>
+            <a href="menu.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Menu</a>
+            <a href="catering.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Catering</a>
+            <a href="index.html#gallery" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Gallery</a>
+            <a href="index.html#contact" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Menu Hero -->
+    <section class="menu-hero h-[400px] flex items-center justify-center text-center text-white px-4 relative">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl mb-4 drop-shadow-lg">Our Flavoursome Menu</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto drop-shadow-md">Authentic recipes served with love and tradition.</p>
+        </div>
+        <div class="divider divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16" data-aos="fade-up">
+                <button onclick="filterMenu('all')" data-category="all" class="category-tab active px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all btn-shimmer">All</button>
+                <button onclick="filterMenu('benne-dosa')" data-category="benne-dosa" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Benne Dosas</button>
+                <button onclick="filterMenu('dosa-uthappam')" data-category="dosa-uthappam" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Dosas & Uthappam</button>
+                <button onclick="filterMenu('idli-vadai')" data-category="idli-vadai" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Idli & Vadai</button>
+                <button onclick="filterMenu('rice-combos')" data-category="rice-combos" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Rice & Combos</button>
+                <button onclick="filterMenu('snacks-bites')" data-category="snacks-bites" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Snacks & Bites</button>
+                <button onclick="filterMenu('mains')" data-category="mains" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Mains & Meals</button>
+                <button onclick="filterMenu('drinks-sweets')" data-category="drinks-sweets" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Drinks & Sweets</button>
+                <button onclick="filterMenu('extras')" data-category="extras" class="category-tab px-6 py-2 rounded-full border-2 border-banana-green font-semibold transition-all hover:bg-banana-green hover:text-white btn-shimmer">Extras</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Spl Benne Dosas -->
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/FOOD_CATALOG/IMAGES/CMS/2025/8/19/330c76c7-3483-4c75-90ee-59933672ef63_dc5c6f7c-d258-4c45-b63e-b4d27ed76ba5.jpg" alt="Benne Caramalized Onion Roast" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Benne Caramalized Onion Roast</h3>
+                            <span class="text-banana-green font-bold text-lg">₹259</span>
+                        </div>
+                        <p class="text-sm text-gray-600">2 pcs of crispy roast with caramelized onions and butter.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/4/8/d9ba66fd-7ee2-4d39-9518-a150904d3aa2_2bf3a2c7-5d8b-452d-9a80-b968f65fcc17.PNG" alt="Benne Masala Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Benne Masala Dosa</h3>
+                            <span class="text-banana-green font-bold text-lg">₹309</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Butter-rich masala dosa served with traditional chutney.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/4/8/f1e8d8a8-66ca-47c6-89ff-110b95b96813_ae7316bc-da97-426e-a3bc-490e9712023a.PNG_compressed" alt="Benne Cheese Masala Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Benne Cheese Masala Dosa</h3>
+                            <span class="text-banana-green font-bold text-lg">₹349</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Butter-rich dosa with generous cheese and masala filling.</p>
+                    </div>
+                </div>
+
+                <!-- Dosas & Uthappam -->
+                <div class="menu-item dosa-uthappam bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/4d12edb0-7589-4f30-9bae-a7e6226536a8_085d5227-0dab-493e-847f-1c1fa004bd37.JPG" alt="Masala Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Masala Dosai</h3>
+                            <span class="text-banana-green font-bold text-lg">₹239</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Classic crispy dosa with spiced potato filling.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item dosa-uthappam bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/460e4ea2-6d24-4de9-953b-cedbc0894504_a7116b96-75ad-484f-a7e0-0fc2424f8b70.JPG" alt="Onion Uthappam" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Tomato Onion Uthappam</h3>
+                            <span class="text-banana-green font-bold text-lg">₹249</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Thick pancake topped with fresh tomatoes and onions.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item dosa-uthappam bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/10/27/d377e4e4-fdcc-426f-a763-60bf02651c7b_f5f72248-2633-49b2-b11b-04660c1ecd8b.jpg" alt="Mysore Masala Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Mysore Masala Dosai</h3>
+                            <span class="text-banana-green font-bold text-lg">₹209</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Spicy Mysore style masala dosa.</p>
+                    </div>
+                </div>
+
+                <!-- Idli & Vadai -->
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/dca9326f-07e1-4590-805f-1a36dc80da01_9c57c83f-8742-49f9-b70b-05c87a80a4d2.JPG" alt="Idli" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Steamed Idli (3pc)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹139</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Soft and fluffy steamed rice cakes.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/9/1f0f8d20-de0c-4883-b0c2-31301c5fd769_dbf3e849-2053-4dc8-bc81-f99cc867d094.jpeg" alt="Medu Vada" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Medu Vadai (3pc)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹189</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Crispy fried lentil donuts.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/64f577a2-b200-4d33-ae1c-5eff1bb33fca_6187b0a7-7fbb-43ce-b753-a1b016330f07.JPG" alt="Podi Mini Idli" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Podi Mini Idli (15pc)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹249</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Mini idlis tossed in aromatic spice powder.</p>
+                    </div>
+                </div>
+
+                <!-- Rice & Combos -->
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/42015f30-963f-4a9d-aa59-c4443bbcaa21_907fa7e8-a221-46d0-91f6-85df5f5df413.JPG" alt="Curd Rice" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Authentic Curd Rice</h3>
+                            <span class="text-banana-green font-bold text-lg">₹239</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Creamy rice mixed with yogurt and tempered spices.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/10/23/fc215df4-4a11-476f-8609-781d03cece53_31b107fa-2e77-4b22-9c21-a329461840f8.jpeg" alt="Thali" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">South Indian Super Thali</h3>
+                            <span class="text-banana-green font-bold text-lg">₹399</span>
+                        </div>
+                        <p class="text-sm text-gray-600">A complete feast with various South Indian delicacies.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/9/6ce7247d-f812-425a-90b9-2f0e97af0530_4e424854-22ed-4dd4-96a1-9374a01c36d8.jpeg" alt="Rice Combo" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Sambhar Rice + Curd Rice Combo</h3>
+                            <span class="text-banana-green font-bold text-lg">₹329</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Combo with Sambhar Rice, Curd Rice and Appalam.</p>
+                    </div>
+                </div>
+
+                <!-- Snacks & Bites -->
+                <div class="menu-item snacks-bites bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/2/4/851b1220-eaad-4c67-a23d-14d1aadc8954_540ceb5f-11e1-404b-8c17-77c99b2c05da.jpg" alt="Pav Bhaji" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Pav Bhaji - 3 Pav</h3>
+                            <span class="text-banana-green font-bold text-lg">₹239</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Spiced vegetable mash served with buttered bread rolls.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item snacks-bites bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/21b95d39-e84f-44b5-b57f-281759697a5e_be826dcc-b22c-4c83-83c4-83ecd2700b23.JPG" alt="Mangalore Buns" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Mangalore Buns</h3>
+                            <span class="text-banana-green font-bold text-lg">₹209</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Sweet and fluffy banana-flavored fried buns.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item snacks-bites bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/28/d754ae38-130a-4a74-94c7-1451cad55bc9_2967260f-cc86-47ec-b042-03ebf4b718dc.jpg" alt="Coconut Sevai" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Coconut Sevai</h3>
+                            <span class="text-banana-green font-bold text-lg">₹229</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Traditional rice vermicelli with coconut tempering.</p>
+                    </div>
+                </div>
+
+                <!-- Mains & Meals -->
+                <div class="menu-item mains bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/2/26/aa4626bd-7f99-4c27-945a-ea7ba52304ef_aece53e2-c581-42a7-8424-44e7c560401f.jpg" alt="Paneer Butter Masala" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Paneer Butter Masala</h3>
+                            <span class="text-banana-green font-bold text-lg">₹249</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Rich and creamy cottage cheese gravy.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item mains bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/2/26/1a20631a-ee8c-41c7-a080-10422500ec6b_60d898fb-ea95-4154-bf24-140ff4a084a6.jpg" alt="Veg Chettinad" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Veg Chettinad Kurma</h3>
+                            <span class="text-banana-green font-bold text-lg">₹249</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Spicy and aromatic vegetable gravy in Chettinad style.</p>
+                    </div>
+                </div>
+
+                <!-- Drinks & Sweets -->
+                <div class="menu-item drinks-sweets bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/20/d659c49c-34f4-49ec-b1e1-bcdf7f098f45_b8bc4be1-1a71-4dc1-ae60-00d3a6c5e8da.jpeg" alt="Filter Coffee" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Madras Filter Coffee</h3>
+                            <span class="text-banana-green font-bold text-lg">₹125</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Traditional aromatic filter coffee.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item drinks-sweets bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://www.bigfattummy.com/wp-content/uploads/2017/03/Pineapple-Sheera-08-800x800.jpg" alt="Pineapple Sheera" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Pineapple Sheera</h3>
+                            <span class="text-banana-green font-bold text-lg">₹209</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Sweet semolina pudding with pineapple flavor.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item drinks-sweets bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/12/4/e2d06001-49b5-41f0-903a-582dab32394d_09c23364-ce69-4cc7-b2b3-10d7d2008a0d.png" alt="Chaas" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Chaas (Sambharam)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹89</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Refreshing authentic buttermilk with spices.</p>
+                    </div>
+                </div>
+
+                <!-- Extras -->
+                <div class="menu-item extras bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/8/30/70153f29-799f-4513-ae7b-fbd09bda4615_929a4da1-a2ac-43ba-8cd1-c394708b8b37.JPG" alt="Extra Sambhar" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Extra Sambhar (500ml)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹79</span>
+                        </div>
+                        <p class="text-sm text-gray-600">A large serving of our signature aromatic sambhar.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item extras bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/0283391c-7f79-49e2-bd6a-ee1ed11cd694_905ab4c4-1913-4dbb-a88e-d79fcfcbd9ea.JPG" alt="Chutney" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Extra Coconut Chutney</h3>
+                            <span class="text-banana-green font-bold text-lg">₹39</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Freshly ground coconut chutney.</p>
+                    </div>
+                </div>
+
+                <!-- Additional Benne Dosas -->
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/4/8/ff14f185-aeef-4e51-bb31-6d3baddace02_693cc9bd-c9ae-4aa0-9482-40c120525fec.PNG_compressed" alt="Benne Garlic Roast" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Benne Garlic Roast</h3>
+                            <span class="text-banana-green font-bold text-lg">₹259</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/4/8/d9ba66fd-7ee2-4d39-9518-a150904d3aa2_2bf3a2c7-5d8b-452d-9a80-b968f65fcc17.PNG" alt="Benne Podi Masala Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Benne Podi Masala Dosa</h3>
+                            <span class="text-banana-green font-bold text-lg">₹329</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item benne-dosa bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/4/8/5fc02e02-ec19-4c36-8c71-7d54eb51a50c_e232151c-7439-4bb1-a41e-4def6bddc461.PNG" alt="Masoor Dal Dosa" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Masoor Dal Dosa</h3>
+                            <span class="text-banana-green font-bold text-lg">₹229</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Idli/Vada -->
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/09bd9e48-da65-4878-a04d-75748ebb143b_05262861-be58-4969-b50e-f278204cfe89.JPG" alt="Butter Garlic Idli" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Butter Garlic Idli</h3>
+                            <span class="text-banana-green font-bold text-lg">₹249</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/7073a39a-074b-4784-9dfc-cc9a52470776_38031ba7-995d-4e94-abaf-ea9bd19504bf.JPG" alt="Kanchipuram Idli" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Kanchipuram Idli (3pc)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹199</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item idli-vadai bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/b39ae73d-c6ca-4c42-bd35-fd4456021734_a4af83ef-8a76-4a8f-ac5e-60922086da4b.JPG" alt="Rasam Vadai" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Rasam Vadai (4pc)</h3>
+                            <span class="text-banana-green font-bold text-lg">₹199</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Rice/Combos -->
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/9/4cf60f95-301d-405e-9f41-d0ec7309a12d_ebfe3c57-847c-4866-9729-1c369d4a91af.jpeg" alt="Lemon Rice" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Lemon Rice</h3>
+                            <span class="text-banana-green font-bold text-lg">₹229</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/cba4e43a-22c0-4f36-b7fa-d38e873f0ac0_c87858d2-04f1-414b-bd76-bdaf34f57ae1.JPG" alt="Ven Pongal" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Ven Pongal</h3>
+                            <span class="text-banana-green font-bold text-lg">₹229</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item rice-combos bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/11/a7676158-c85b-4e28-abe4-b01e507dba0d_9a3bfb3f-4455-4577-8aaa-c666bf8df0e3.jpeg" alt="Mangalore Buns + Filter Kaapi" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Mangalore Buns + Filter Kaapi</h3>
+                            <span class="text-banana-green font-bold text-lg">₹299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Snacks -->
+                <div class="menu-item snacks-bites bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/9/98ecdaf2-8969-4f94-a6b2-316e903a73ba_5d99ceaa-5012-425c-af1a-a61487f2f905.jpeg" alt="Paniyaram" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Paniyaram</h3>
+                            <span class="text-banana-green font-bold text-lg">₹159</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item snacks-bites bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/11/9/dc0478a8-48e9-4cba-b7bb-383072ed73e5_ac8bf614-eed5-4623-a144-8a3f36a1e07c.jpeg" alt="Poori Bhaji" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Poori Bhaji</h3>
+                            <span class="text-banana-green font-bold text-lg">₹219</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Drinks -->
+                <div class="menu-item drinks-sweets bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.apollo247.in/pub/media/catalog/product/H/O/HOR0170_1-JULY23_1.jpg" alt="Classic Horlicks" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Classic Horlicks</h3>
+                            <span class="text-banana-green font-bold text-lg">₹125</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item drinks-sweets bg-white rounded-2xl overflow-hidden shadow-lg tilt-card transition-all duration-500" data-aos="fade-up">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/2/4/28c26e28-046a-4156-ba0e-62dcf94f84a3_79d6f5ea-844b-435d-9c17-3329b13dfa8f.jpg" alt="Kadak Chai" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl">Kadak Chai</h3>
+                            <span class="text-banana-green font-bold text-lg">₹89</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-banana-green text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
+                <div>
+                    <img src="madrascafe.png" alt="Madras Central Cafe Logo" class="h-20 w-auto mb-4 mx-auto md:mx-0">
+                    <p class="mt-4 text-gray-300">Bringing the authentic flavors of South India to your table since 1995.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html#home" class="hover:text-spice-gold">Home</a></li>
+                        <li><a href="index.html#about" class="hover:text-spice-gold">About Us</a></li>
+                        <li><a href="menu.html" class="hover:text-spice-gold">Menu</a></li>
+                        <li><a href="index.html#gallery" class="hover:text-spice-gold">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Policies</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-spice-gold">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-spice-gold">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-spice-gold">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Follow Us</h4>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="text-2xl hover:text-spice-gold transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl hover:text-spice-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl hover:text-spice-gold transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                &copy; 2026 Madras Central Cafe. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // Integrate Lenis with ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update)
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000)
+        })
+        gsap.ticker.lagSmoothing(0)
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // GSAP Animations
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#preloader", { duration: 1, opacity: 0, delay: 1, onComplete: () => document.getElementById('preloader').style.display = 'none' });
+
+            // ScrollTrigger for Section Headers
+            gsap.utils.toArray('section h2').forEach(heading => {
+                gsap.from(heading, {
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            // Refresh ScrollTrigger
+            ScrollTrigger.refresh();
+        });
+
+        // Back to Top Logic
+        const btt = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btt.classList.add('show');
+            } else {
+                btt.classList.remove('show');
+            }
+        });
+        btt.addEventListener('click', () => {
+            lenis.scrollTo('body');
+        });
+
+        // Vanilla Tilt
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.3,
+        });
+
+        // Magnetic Buttons for Category Tabs
+        const magneticBtns = document.querySelectorAll('.category-tab');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const position = btn.getBoundingClientRect();
+                const x = e.clientX - position.left - position.width / 2;
+                const y = e.clientY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseout', function() {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(follower, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.3 });
+        });
+
+        // Sticky Header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+        // Menu Filtering
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const tabs = document.querySelectorAll('.category-tab');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active', 'bg-banana-green', 'text-white');
+                if(tab.getAttribute('data-category') === category) {
+                    tab.classList.add('active', 'bg-banana-green', 'text-white');
+                }
+            });
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => { item.style.display = 'none'; }, 500);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

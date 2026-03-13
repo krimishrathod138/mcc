@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madras Central Cafe | Authentic South Indian Flavours</title>
+    <link rel="icon" type="image/png" href="madrascafe.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-banana-green {
+            background-color: #2D5A27;
+        }
+        .text-banana-green {
+            color: #2D5A27;
+        }
+        .bg-spice-gold {
+            background-color: #D4AF37;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1668236543090-82eba5ee5976?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.7s ease-in-out;
+            will-change: transform;
+        }
+        .testimonial-item {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <div class="noise"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <img src="madrascafe.png" alt="Logo" class="loader-logo">
+            <div class="loader-bar"></div>
+            <span class="text-xs uppercase tracking-[0.3em] font-bold text-banana-green">Authentic Madras</span>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <div id="back-to-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Floating Background Decorations -->
+    <div class="floating-leaf leaf-1"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-2"><i class="fas fa-seedling"></i></div>
+    <div class="floating-leaf leaf-3"><i class="fas fa-leaf"></i></div>
+    <div class="floating-leaf leaf-4"><i class="fas fa-pepper-hot"></i></div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300 glass-nav">
+        <!-- Offers Ticker -->
+        <div class="bg-banana-green text-white py-1.5 overflow-hidden whitespace-nowrap text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
+            <div class="inline-block animate-marquee">
+                Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily • Free Filter Coffee on orders above ₹500 • Authentic South Indian Delicacies • Traditional Banana Leaf Service • Fresh Ingredients Daily
+            </div>
+        </div>
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <img src="madrascafe.png" alt="Madras Central Cafe Logo" class="logo-img h-16 w-auto md:h-20 transition-all duration-500 group-hover:rotate-[360deg]">
+                    <div class="absolute inset-0 bg-spice-gold opacity-0 group-hover:opacity-20 rounded-full transition-opacity duration-500 scale-150 blur-xl"></div>
+                </div>
+                <span class="logo-text text-2xl md:text-3xl font-black text-banana-green tracking-tighter uppercase flex flex-col leading-none">
+                    <span>Madras Central</span>
+                    <span class="text-spice-gold text-base md:text-lg font-medium tracking-widest">Cafe</span>
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-4">
+                <a href="#home" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Home</a>
+                <a href="#about" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">About</a>
+                <a href="menu.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Menu</a>
+                <a href="catering.html" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Catering</a>
+                <a href="#gallery" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Gallery</a>
+                <a href="#contact" class="nav-link text-xs uppercase tracking-[0.2em] font-bold text-banana-green">Contact</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl px-8 py-16 space-y-8 border-t border-gray-100 animate-fade-in-down">
+            <a href="#home" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Home</a>
+            <a href="#about" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">About Us</a>
+            <a href="menu.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Menu</a>
+            <a href="catering.html" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Catering</a>
+            <a href="#gallery" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Gallery</a>
+            <a href="#contact" class="block text-xl uppercase tracking-[0.3em] font-black text-banana-green hover:text-spice-gold transition-all duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center text-white px-4 relative overflow-hidden">
+        <div class="hero-overlay"></div>
+        <div id="particles-js"></div>
+        <div class="hero-content relative z-10" data-aos-duration="1200">
+            <span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-spice-gold/20 backdrop-blur-sm border border-spice-gold/30 text-spice-gold text-sm font-bold tracking-[0.3em] uppercase gsap-hero-badge">Est. 2024</span>
+            <h1 class="text-6xl md:text-8xl mb-6 font-black drop-shadow-2xl gsap-hero-title leading-none">Taste the Soul <br> of <span class="text-gradient brightness-125">Madras</span></h1>
+            <p class="text-lg md:text-2xl mb-10 max-w-3xl mx-auto drop-shadow-md gsap-hero-text text-gray-200 font-light tracking-wide">Experience the most authentic South Indian cuisine served on a traditional banana leaf with modern elegance.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 gsap-hero-btns">
+                <div class="magnetic-wrap inline-block">
+                    <a href="menu.html" class="bg-spice-gold text-white px-10 py-4 rounded-full text-lg font-bold hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 btn-pulse btn-shimmer inline-block magnetic-btn">Explore Menu</a>
+                </div>
+                <a href="#contact" class="px-10 py-4 rounded-full text-lg font-bold border-2 border-white/30 backdrop-blur-sm hover:bg-white hover:text-banana-green transition-all duration-300 inline-block btn-shimmer">Book a Table</a>
+            </div>
+        </div>
+        
+        <!-- Animated Floating Elements for Hero -->
+        <div class="absolute bottom-20 left-10 opacity-20 rotate-12 float-gentle">
+            <i class="fas fa-seedling text-9xl text-white"></i>
+        </div>
+        <div class="absolute top-40 right-10 opacity-10 -rotate-12 float-gentle" style="animation-delay: -3s">
+            <i class="fas fa-leaf text-[12rem] text-white"></i>
+        </div>
+
+        <!-- SVG Divider -->
+        <div class="divider divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white relative overflow-hidden bg-pattern-leaves">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-spice-gold font-bold tracking-widest uppercase mb-2 block">Our Excellence</span>
+                <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-4">Why Dine With Us?</h2>
+                <div class="w-24 h-1.5 bg-spice-gold mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="p-8 rounded-3xl bg-gray-50 hover-lift border border-gray-100 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-banana-green/10 rounded-2xl flex items-center justify-center text-banana-green text-3xl mb-6 group-hover:bg-banana-green group-hover:text-white transition-all duration-500 group-hover:rotate-[15deg]">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Fresh Ingredients</h3>
+                    <p class="text-gray-600">Sourced daily from local markets to ensure the most vibrant flavors in every dish.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-gray-50 hover-lift border border-gray-100 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-spice-gold/10 rounded-2xl flex items-center justify-center text-spice-gold text-3xl mb-6 group-hover:bg-spice-gold group-hover:text-white transition-all duration-500 group-hover:rotate-[15deg]">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Authentic Recipes</h3>
+                    <p class="text-gray-600">Time-honoured South Indian culinary traditions passed down through generations.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-gray-50 hover-lift border border-gray-100 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-banana-green/10 rounded-2xl flex items-center justify-center text-banana-green text-3xl mb-6 group-hover:bg-banana-green group-hover:text-white transition-all duration-500 group-hover:rotate-[15deg]">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Traditional Service</h3>
+                    <p class="text-gray-600">Experience the cultural charm of meals served on fresh, eco-friendly banana leaves.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-gray-50 hover-lift border border-gray-100 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-spice-gold/10 rounded-2xl flex items-center justify-center text-spice-gold text-3xl mb-6 group-hover:bg-spice-gold group-hover:text-white transition-all duration-500 group-hover:rotate-[15deg]">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Signature Taste</h3>
+                    <p class="text-gray-600">Time-tested recipes that bring the true essence of Madras to your palate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering & Cloud Kitchen Preview -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="bg-banana-green bg-animate-gradient rounded-[3rem] p-8 md:p-16 text-white relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+                    <i class="fas fa-utensils text-[20rem] translate-x-1/2 -translate-y-1/4"></i>
+                </div>
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+                    <div class="md:w-2/3">
+                        <span class="text-spice-gold font-bold tracking-[0.3em] uppercase mb-4 block">New Services</span>
+                        <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">Catering & Cloud Kitchen</h2>
+                        <p class="text-gray-200 text-lg mb-8 max-w-2xl leading-relaxed">
+                            Bring the authentic taste of Madras to your special events or enjoy restaurant-quality food delivered straight to your doorstep. We are now offering premium catering and cloud kitchen services.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="catering.html" class="bg-spice-gold text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-banana-green transition-all duration-300 shadow-lg">Learn More</a>
+                            <a href="menu.html" class="border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-banana-green transition-all duration-300">Order Online</a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/3">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-3xl text-center">
+                                <i class="fas fa-truck text-3xl text-spice-gold mb-3"></i>
+                                <div class="text-sm font-bold">Fast Delivery</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-3xl text-center">
+                                <i class="fas fa-concierge-bell text-3xl text-spice-gold mb-3"></i>
+                                <div class="text-sm font-bold">Event Catering</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-50 relative overflow-hidden bg-pattern-leaves">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative" data-aos="fade-right">
+                    <div class="relative z-10 rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white float-img">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2026/1/7/39253234-5f0f-4bad-be95-a237c12a2c2e_295546dd-a688-462e-b729-9b118f2f9811.png_compressed" alt="Authentic Food" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-spice-gold rounded-full opacity-20 blur-3xl z-0"></div>
+                    <div class="absolute -top-10 -left-10 w-64 h-64 bg-banana-green rounded-full opacity-10 blur-3xl z-0"></div>
+                    <div class="absolute bottom-6 left-6 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-4 hover-lift">
+                        <div class="text-4xl font-black text-banana-green">28+</div>
+                        <div class="text-sm font-bold text-gray-600 leading-tight">Years of <br> Culinary Excellence</div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Our Story</span>
+                    <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-8 leading-tight text-gradient">A Legacy of Taste <br> & Tradition</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Madras Central Cafe was born out of a passion for preserving the rich culinary heritage of South India. Inspired by the bustling streets of Madras, we bring you the same aromatic spices and time-honoured recipes that have been passed down through generations.
+                    </p>
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-6 h-6 rounded-full bg-banana-green/10 flex items-center justify-center text-banana-green text-xs">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">100% Authentic South Indian Flavours</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-6 h-6 rounded-full bg-banana-green/10 flex items-center justify-center text-banana-green text-xs">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">Traditional Banana Leaf Service</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-6 h-6 rounded-full bg-banana-green/10 flex items-center justify-center text-banana-green text-xs">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">Hand-picked Organic Spices</span>
+                        </div>
+                    </div>
+                    <a href="menu.html" class="inline-flex items-center gap-3 bg-banana-green text-white px-8 py-4 rounded-full font-bold hover:bg-opacity-90 transition-all duration-300 shadow-lg shadow-banana-green/20 group">
+                        Discover Our Menu
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-banana-green relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="text-white" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-5xl font-black mb-2 text-spice-gold counter" data-target="250">0</div>
+                    <div class="text-sm font-bold uppercase tracking-widest opacity-80">Happy Guests</div>
+                </div>
+                <div class="text-white" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-5xl font-black mb-2 text-spice-gold counter" data-target="120">0</div>
+                    <div class="text-sm font-bold uppercase tracking-widest opacity-80">Unique Dishes</div>
+                </div>
+                <div class="text-white" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-5xl font-black mb-2 text-spice-gold counter" data-target="20">0</div>
+                    <div class="text-sm font-bold uppercase tracking-widest opacity-80">Special Recipes</div>
+                </div>
+                <div class="text-white" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="text-5xl font-black mb-2 text-spice-gold counter" data-target="28">0</div>
+                    <div class="text-sm font-bold uppercase tracking-widest opacity-80">Years Legacy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="py-24 bg-gray-50 relative bg-pattern-dots border-y border-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div data-aos="fade-right">
+                    <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Popular Picks</span>
+                    <h2 class="text-4xl md:text-5xl text-banana-green font-black leading-tight text-gradient">Chef's Signature <br> Recommendations</h2>
+                </div>
+                <div data-aos="fade-left">
+                    <a href="menu.html" class="text-banana-green font-bold flex items-center gap-2 hover:text-spice-gold transition-colors group">
+                        Explore Full Menu 
+                        <span class="w-10 h-10 rounded-full bg-banana-green/5 flex items-center justify-center group-hover:bg-spice-gold group-hover:text-white transition-all">
+                            <i class="fas fa-chevron-right"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Menu Item 1 -->
+                <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl shadow-gray-200/50 hover-lift border border-gray-100 tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/4d12edb0-7589-4f30-9bae-a7e6226536a8_085d5227-0dab-493e-847f-1c1fa004bd37.JPG" alt="Masala Dosa" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full font-black text-banana-green shadow-lg">₹180</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-1 text-spice-gold mb-3 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="text-gray-400 ml-2 font-medium">(4.9)</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Classic Masala Dosa</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Crispy golden crepe filled with spiced potato mash, served with signature sambar and three varieties of chutneys.</p>
+                    </div>
+                </div>
+                <!-- Menu Item 2 -->
+                <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl shadow-gray-200/50 hover-lift border border-gray-100 tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/2111c12f-afa7-41f0-b684-84983d0bf44d_f3753a9e-16df-4100-8121-b01d685f6a6c.JPG" alt="Idli Sambar" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full font-black text-banana-green shadow-lg">₹120</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-1 text-spice-gold mb-3 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="text-gray-400 ml-2 font-medium">(5.0)</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Fluffy Idli Platter</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Steamed rice cakes served with our signature sambar and a variety of freshly ground coconut and tomato chutneys.</p>
+                    </div>
+                </div>
+                <!-- Menu Item 3 -->
+                <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl shadow-gray-200/50 hover-lift border border-gray-100 tilt-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/20/d659c49c-34f4-49ec-b1e1-bcdf7f098f45_b8bc4be1-1a71-4dc1-ae60-00d3a6c5e8da.jpeg" alt="Filter Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full font-black text-banana-green shadow-lg">₹60</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-1 text-spice-gold mb-3 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="text-gray-400 ml-2 font-medium">(4.8)</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Madras Filter Coffee</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-2">The authentic taste of chicory-infused coffee, frothed to perfection in a traditional brass tumbler.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Our Gallery</span>
+                <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-4">Vibrant Ambiance</h2>
+                <div class="w-24 h-1.5 bg-spice-gold mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 gallery-grid">
+                <div class="group h-80 rounded-[2rem] overflow-hidden shadow-lg hover-lift tilt-card gallery-item">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Masala Dosa" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-8 transform translate-y-4 group-hover:translate-y-0">
+                        <span class="text-white font-bold text-lg">Crispy Dosa</span>
+                    </div>
+                </div>
+                <div class="group h-80 rounded-[2rem] overflow-hidden shadow-lg hover-lift tilt-card gallery-item">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Idli" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-8 transform translate-y-4 group-hover:translate-y-0">
+                        <span class="text-white font-bold text-lg">Soft Idlis</span>
+                    </div>
+                </div>
+                <div class="group h-80 rounded-[2rem] overflow-hidden shadow-lg hover-lift tilt-card gallery-item">
+                    <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2025/2/4/851b1220-eaad-4c67-a23d-14d1aadc8954_540ceb5f-11e1-404b-8c17-77c99b2c05da.jpg" alt="Filter Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-8 transform translate-y-4 group-hover:translate-y-0">
+                        <span class="text-white font-bold text-lg">Filter Coffee</span>
+                    </div>
+                </div>
+                <div class="group h-80 rounded-[2rem] overflow-hidden shadow-lg hover-lift tilt-card gallery-item">
+                    <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_600/FOOD_CATALOG/IMAGES/CMS/2024/9/10/21b95d39-e84f-44b5-b57f-281759697a5e_be826dcc-b22c-4c83-83c4-83ecd2700b23.JPG" alt="South Indian Meal" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-8 transform translate-y-4 group-hover:translate-y-0">
+                        <span class="text-white font-bold text-lg">Banana Leaf Meal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-banana-green text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="rotate-45 translate-x-1/2 -translate-y-1/2">
+                <i class="fas fa-leaf text-[40rem]"></i>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <i class="fas fa-quote-left text-6xl text-spice-gold mb-8 opacity-50"></i>
+                <div class="testimonial-slider-container overflow-hidden" data-aos="fade-up">
+                    <div id="testimonial-wrapper" class="testimonial-wrapper flex transition-transform duration-700 ease-in-out">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "The best Masala Dosa I've had outside of Chennai! The sambar has that perfect authentic tang, and the filter coffee is just incredible. Serving on banana leaves adds such a beautiful traditional touch that makes every meal special."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=priya" alt="Priya" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Priya Sundarram</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Food Critic & Regular Guest</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "The Ghee Roast here is a masterpiece. Reminds me of my childhood in Madurai. The service is prompt and very traditional. A true delight for any South Indian food lover!"
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=rajesh" alt="Rajesh" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Rajesh Kumar</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Regular Patron</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Incredible atmosphere! The filter coffee is a must-try. I've been coming here for 5 years and the quality hasn't dropped once. It's my favorite spot in the city."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=ananya" alt="Ananya" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Ananya Iyer</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Daily Visitor</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 4 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Best South Indian food in the city. The Podi Idli is to die for. Highly recommended for family dinners. The staff is incredibly polite and welcoming."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=vikram" alt="Vikram" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Vikram Seth</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Food Blogger</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 5 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "The banana leaf service is so authentic. It's not just a meal, it's an experience. Love the attention to detail and the freshness of every ingredient used."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=meera" alt="Meera" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Meera Patel</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Catering Client</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 6 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Consistent taste and great quality. The Sambar is the best I've ever had. Very clean and hygienic. I always recommend this place to my friends."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=arjun" alt="Arjun" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Arjun Reddy</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Software Engineer</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 7 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "A hidden gem for authentic Madras flavors. The Vada is crispy on the outside and soft inside. Perfect! The chutneys are also exceptionally fresh."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=kavitha" alt="Kavitha" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Kavitha Rao</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Homemaker</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 8 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Excellent catering service too! We booked them for a corporate event and everyone loved the food. Professional service and authentic taste throughout."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=sanjay" alt="Sanjay" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Sanjay Gupta</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Event Planner</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 9 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "The Puttu and Kadala curry brought back memories of home. Truly authentic and delicious. The staff makes you feel like you're part of the family."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=lakshmi" alt="Lakshmi" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Lakshmi Narayanan</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Retired Teacher</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 10 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "I love the modern elegance mixed with traditional roots. Great place for a quick lunch or a slow dinner. The ambiance is just as good as the food."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=rohan" alt="Rohan" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Rohan Sharma</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Entrepreneur</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 11 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Their Onion Uthappam is perfectly cooked. The coconut chutney is fresh and flavorful. 10/10! I could eat here every single day."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=divya" alt="Divya" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Divya Pillai</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Student</span>
+                            </div>
+                        </div>
+                        <!-- Testimonial 12 -->
+                        <div class="testimonial-item min-w-full px-4">
+                            <p class="text-2xl md:text-3xl italic font-light leading-relaxed mb-10">
+                                "Authentic taste, great portion sizes, and very reasonable prices. Madras Central Cafe is my go-to spot for any South Indian food cravings."
+                            </p>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-spice-gold overflow-hidden mb-4">
+                                    <img src="https://i.pravatar.cc/150?u=karthik" alt="Karthik" class="w-full h-full object-cover">
+                                </div>
+                                <span class="font-bold text-xl text-spice-gold">— Karthik S.</span>
+                                <span class="text-sm opacity-60 uppercase tracking-widest mt-1">Banker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white relative">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div data-aos="fade-right">
+                        <span class="text-spice-gold font-bold tracking-widest uppercase mb-4 block">Visit Us</span>
+                        <h2 class="text-4xl md:text-5xl text-banana-green font-black mb-8">Let's Connect</h2>
+                        <p class="text-gray-600 mb-10 text-lg">We'd love to hear from you! Whether you're planning a visit or have a special event, our team is here to help.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-6 group">
+                                <div class="w-14 h-14 rounded-2xl bg-banana-green/5 flex items-center justify-center text-banana-green text-2xl group-hover:bg-banana-green group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Our Location</h4>
+                                    <p class="text-gray-600">Room 170, Seven Bunglows, Aram Nagar 1, Versova, Andheri - West, Mumbai</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group">
+                                <div class="w-14 h-14 rounded-2xl bg-spice-gold/5 flex items-center justify-center text-spice-gold text-2xl group-hover:bg-spice-gold group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Call Us</h4>
+                                    <p class="text-gray-600">+91 9821026024</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group">
+                                <div class="w-14 h-14 rounded-2xl bg-banana-green/5 flex items-center justify-center text-banana-green text-2xl group-hover:bg-banana-green group-hover:text-white transition-all duration-300">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Email Us</h4>
+                                    <p class="text-gray-600">flavourflamesfoods@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 p-8 rounded-[2rem] bg-gray-50 border border-gray-100">
+                            <h4 class="font-bold text-gray-800 mb-4">Opening Hours</h4>
+                            <div class="flex justify-between items-center text-gray-600 mb-2">
+                                <span>Monday - Friday</span>
+                                <span class="font-bold text-banana-green">8:00 AM - 10:30 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center text-gray-600">
+                                <span>Weekend</span>
+                                <span class="font-bold text-banana-green">8:00 AM - 10:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div data-aos="fade-left" class="relative">
+                        <div class="absolute inset-0 bg-banana-green rounded-[3rem] rotate-3 opacity-5"></div>
+                        <div class="relative bg-white p-8 md:p-12 rounded-[3rem] shadow-2xl shadow-gray-200 border border-gray-100">
+                            <h3 class="text-2xl font-bold mb-8 text-gray-800">Send a Message</h3>
+                            <form id="contact-form" class="space-y-6">
+                                <div class="relative">
+                                    <input type="text" name="name" placeholder="Full Name" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border-transparent focus:bg-white focus:border-banana-green focus:ring-0 transition-all outline-none font-medium text-gray-700">
+                                </div>
+                                <div class="relative">
+                                    <input type="email" name="email" placeholder="Email Address" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border-transparent focus:bg-white focus:border-banana-green focus:ring-0 transition-all outline-none font-medium text-gray-700">
+                                </div>
+                                <div class="relative">
+                                    <textarea name="message" placeholder="Your Message" rows="4" required class="w-full px-6 py-4 rounded-2xl bg-gray-50 border-transparent focus:bg-white focus:border-banana-green focus:ring-0 transition-all outline-none font-medium text-gray-700 resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-banana-green text-white py-4 rounded-2xl font-bold hover:bg-spice-gold transition-all duration-300 shadow-xl shadow-banana-green/20 btn-pulse">Send Message</button>
+                            </form>
+                            <div id="form-status" class="mt-4 text-center hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-24 pb-12 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-banana-green via-spice-gold to-banana-green"></div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#home" class="flex items-center gap-3 mb-8">
+                        <img src="madrascafe.png" alt="Logo" class="h-20 w-auto">
+                    </a>
+                    <p class="text-gray-400 leading-relaxed mb-8">Bringing the authentic flavors of South India to your table since 1995. Tradition in every bite, elegance in every service.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="social-icon text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Quick Navigation</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-spice-gold"></span> Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-spice-gold"></span> Our Story</a></li>
+                        <li><a href="menu.html" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-spice-gold"></span> The Menu</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-spice-gold"></span> Gallery</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-spice-gold"></span> Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Our Policies</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Delivery Partners</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-8 text-spice-gold">Newsletter</h4>
+                    <p class="text-gray-400 mb-6">Join our newsletter for exclusive offers and culinary updates.</p>
+                    <form class="relative">
+                        <input type="email" placeholder="Your Email" class="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:outline-none focus:border-spice-gold transition-colors">
+                        <button aria-label="Subscribe" class="absolute right-2 top-2 bottom-2 px-4 bg-spice-gold text-white rounded-xl hover:bg-white hover:text-banana-green transition-all"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-500 text-sm">&copy; 2026 Madras Central Cafe. All rights reserved.</p>
+                <div class="flex gap-8 text-gray-500 text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                    <a href="#" class="hover:text-white transition-colors">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // Integrate Lenis with ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update)
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000)
+        })
+        gsap.ticker.lagSmoothing(0)
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // GSAP Animations
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#preloader", { duration: 1, opacity: 0, delay: 1, onComplete: () => document.getElementById('preloader').style.display = 'none' })
+              .from(".gsap-hero-badge", { duration: 1, y: 30, opacity: 0, ease: "power4.out" }, "-=0.2")
+              .from(".gsap-hero-title", { duration: 1, y: 100, opacity: 0, ease: "power4.out" }, "-=0.7")
+              .from(".gsap-hero-text", { duration: 1, y: 50, opacity: 0, ease: "power4.out" }, "-=0.7")
+              .from(".gsap-hero-btns", { duration: 1, y: 30, opacity: 0, ease: "power4.out" }, "-=0.7");
+
+            // ScrollTrigger for Section Headers
+            gsap.utils.toArray('section h2').forEach(heading => {
+                gsap.from(heading, {
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            // Stats Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    gsap.to(counter, {
+                        innerText: target,
+                        duration: 2,
+                        snap: { innerText: 1 },
+                        scrollTrigger: {
+                            trigger: counter,
+                            start: "top 90%"
+                        },
+                        onUpdate: function() {
+                            if (this.targets()[0].innerText == target) {
+                                this.targets()[0].innerText += '+';
+                            }
+                        }
+                    });
+                });
+            };
+            animateCounters();
+
+            // Hero Parallax
+            gsap.to(".hero-section", {
+                backgroundPositionY: "50%",
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".hero-section",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+
+            // Gallery Staggered Animation
+            gsap.from(".gallery-item", {
+                scrollTrigger: {
+                    trigger: ".gallery-grid",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+
+            // Gallery Image Parallax
+            gsap.utils.toArray('.gallery-item img').forEach(img => {
+                gsap.to(img, {
+                    scale: 1.2,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: img,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Refresh ScrollTrigger
+            ScrollTrigger.refresh();
+        });
+
+        // Back to Top Logic
+        const btt = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btt.classList.add('show');
+            } else {
+                btt.classList.remove('show');
+            }
+        });
+        btt.addEventListener('click', () => {
+            lenis.scrollTo('#home');
+        });
+
+        // Particles.js remains the same
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#D4AF37" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 2, "direction": "bottom", "random": true, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": { "events": { "onhover": { "enable": true, "mode": "repulse" } } }
+        });
+
+        // Vanilla Tilt
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.3,
+        });
+
+        // Magnetic Buttons
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const position = btn.getBoundingClientRect();
+                const x = e.pageX - position.left - position.width / 2;
+                const y = e.pageY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+            });
+            btn.addEventListener('mouseout', function() {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(follower, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.3 });
+        });
+
+        // Sticky Header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Testimonial Slider
+        const testimonialWrapper = document.getElementById('testimonial-wrapper');
+        const testimonialItems = document.querySelectorAll('.testimonial-item');
+        let currentTestimonial = 0;
+
+        function nextTestimonial() {
+            if (testimonialWrapper) {
+                currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+                testimonialWrapper.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            }
+        }
+
+        if (testimonialItems.length > 1) {
+            setInterval(nextTestimonial, 5000);
+        }
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData.entries());
+                
+                formStatus.classList.remove('hidden', 'text-red-500', 'text-green-500');
+                formStatus.textContent = 'Sending...';
+                formStatus.classList.add('text-gray-500');
+
+                // Add a timeout to the fetch request
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        formStatus.textContent = 'Thank you! Your message has been sent.';
+                        formStatus.classList.replace('text-gray-500', 'text-green-500');
+                        contactForm.reset();
+                    } else {
+                        formStatus.textContent = result.error || 'Something went wrong. Please try again.';
+                        formStatus.classList.replace('text-gray-500', 'text-red-500');
+                    }
+                } catch (error) {
+                    console.error('Error submitting form:', error);
+                    formStatus.textContent = 'Failed to connect to the server.';
+                    formStatus.classList.replace('text-gray-500', 'text-red-500');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
+
